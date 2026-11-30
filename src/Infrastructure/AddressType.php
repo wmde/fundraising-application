@@ -13,6 +13,7 @@ use WMDE\Fundraising\DonationContext\Domain\Model\DonorType;
 class AddressType {
 	public const PERSON = 'person';
 	public const COMPANY = 'company';
+	public const COMPANY_WITH_CONTACT = 'company_with_contact';
 	public const EMAIL = 'email';
 	public const ANONYMOUS = 'anonymous';
 	public const LEGACY_COMPANY = 'firma';
@@ -21,7 +22,7 @@ class AddressType {
 	public static function presentationAddressTypeToDonorType( string $presentationAddressType ): DonorType {
 		return match ( $presentationAddressType ) {
 			self::PERSON => DonorType::PERSON,
-			self::COMPANY, self::LEGACY_COMPANY => DonorType::COMPANY,
+			self::COMPANY, self::LEGACY_COMPANY, self::COMPANY_WITH_CONTACT => DonorType::COMPANY,
 			self::EMAIL => DonorType::EMAIL,
 			self::ANONYMOUS, self::LEGACY_ANONYMOUS => DonorType::ANONYMOUS,
 			default => throw new \UnexpectedValueException(
