@@ -1,0 +1,7 @@
+framework:
+  rate_limiter:
+    contact_form:
+      policy: 'sliding_window'
+      limit: 10
+      interval: '60 minutes'
+      cache_pool: 'cache.rate_limiter'
