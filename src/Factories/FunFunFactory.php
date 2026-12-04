@@ -670,12 +670,19 @@ class FunFunFactory implements LoggerAwareInterface {
 		return new KontoCheckBankDataGenerator( $this->newIbanValidator() );
 	}
 
-	public function newGetInTouchUseCase(): GetInTouchUseCase {
+	public function newGetInTouchUseCase(): ?GetInTouchUseCase {
+		if ( !$this->isContactFormEnabled() ) {
+			return null;
+		}
 		return new GetInTouchUseCase(
 			$this->getContactValidator(),
 			$this->newContactOperatorMailer(),
 			$this->newContactUserMailer()
 		);
+	}
+
+	public function isContactFormEnabled(): bool {
+		return $this->config['enable-contact-form'] ?? true;
 	}
 
 	private function newContactUserMailer(): GetInTouchMailerInterface {
