@@ -787,7 +787,7 @@ class FunFunFactory implements LoggerAwareInterface {
 		return $this->createSharedObject( Messenger::class . 'contact', function (): Messenger {
 			return new Messenger(
 				$this->getMailer(),
-				new EmailAddress( $this->config['contact-info']['contact']['email'] ),
+				$this->getContactEmail(),
 				$this->config['contact-info']['contact']['name']
 			);
 		} );
@@ -836,6 +836,12 @@ class FunFunFactory implements LoggerAwareInterface {
 		$this->sharedObjects[ Messenger::class . 'subscription' ] = $messenger;
 		$this->sharedObjects[ Messenger::class . 'contact' ] = $messenger;
 		$this->sharedObjects[ Messenger::class . 'admin' ] = $messenger;
+	}
+
+	public function getContactEmail(): EmailAddress {
+		return $this->createSharedObject( EmailAddress::class . 'contact', function (): EmailAddress {
+			return new EmailAddress( $this->config['contact-info']['contact']['email'] );
+		} );
 	}
 
 	/**
