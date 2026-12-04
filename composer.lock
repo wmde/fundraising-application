@@ -10327,16 +10327,16 @@
         },
         {
             "name": "wmde/fundraising-frontend-content",
-            "version": "dev-test",
+            "version": "dev-turn-off-contact-form",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wmde/fundraising-frontend-content",
-                "reference": "5094b7af90ae31b3475abb03ea1b8a70875ae574"
+                "reference": "00f9166a852bb35d4305e2d1a66a62c6ecec6d1c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wmde/fundraising-frontend-content/zipball/5094b7af90ae31b3475abb03ea1b8a70875ae574",
-                "reference": "5094b7af90ae31b3475abb03ea1b8a70875ae574",
+                "url": "https://api.github.com/repos/wmde/fundraising-frontend-content/zipball/00f9166a852bb35d4305e2d1a66a62c6ecec6d1c",
+                "reference": "00f9166a852bb35d4305e2d1a66a62c6ecec6d1c",
                 "shasum": ""
             },
             "require": {
@@ -10347,7 +10347,6 @@
                 "seld/jsonlint": "^1.6",
                 "wmde/fundraising-content-provider": "^6.0"
             },
-            "default-branch": true,
             "type": "library",
             "autoload-dev": {
                 "psr-4": {
@@ -10389,7 +10388,7 @@
                 "CC0-1.0"
             ],
             "description": "i18n for FundraisingFrontend",
-            "time": "2026-11-03T16:28:24+00:00"
+            "time": "2026-12-04T11:35:25+00:00"
         },
         {
             "name": "wmde/fundraising-phpcs",
