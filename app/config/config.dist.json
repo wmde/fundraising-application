@@ -3,7 +3,6 @@
 		"driver": "pdo_sqlite"
 	},
 	"skin": "laika",
-	"enable-dev-entry-point": false,
 	"banned-ibans": [],
 	"web-basepath": "",
 	"assets-path": "",
