@@ -22,7 +22,14 @@ class ContactRequestController {
 			$request->request->get( 'messageBody', '' )
 		);
 
-		$contactFormResponse = $ffFactory->newGetInTouchUseCase()->processContactRequest( $contactFormRequest );
+		$contactFormUseCase = $ffFactory->newGetInTouchUseCase();
+		if ( $contactFormUseCase === null ) {
+			return new RedirectResponse(
+				$ffFactory->getUrlGenerator()->generateRelativeUrl( 'contact' )
+			);
+		}
+
+		$contactFormResponse = $contactFormUseCase->processContactRequest( $contactFormRequest );
 		if ( $contactFormResponse->isSuccessful() ) {
 			return new RedirectResponse(
 				$ffFactory->getUrlGenerator()->generateRelativeUrl( 'page', [ 'pageName' => 'Kontakt_Bestaetigung' ] )

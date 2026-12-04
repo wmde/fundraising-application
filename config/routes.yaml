@@ -68,11 +68,11 @@ generate_iban:
     methods: [GET]
     controller: 'WMDE\Fundraising\Frontend\App\Controllers\Payment\BankDataToIbanController::index'
 
-#POST_contact_get_in_touch:
-#    path: /contact/get-in-touch
-#    methods: [POST]
-#    controller: 'WMDE\Fundraising\Frontend\App\Controllers\StaticContent\ContactRequestController::index'
-#
+POST_contact_get_in_touch:
+    path: /contact/get-in-touch
+    methods: [POST]
+    controller: 'WMDE\Fundraising\Frontend\App\Controllers\StaticContent\ContactRequestController::index'
+
 contact:
     path: /contact/get-in-touch
     methods: [GET]
