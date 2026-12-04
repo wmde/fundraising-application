@@ -15,6 +15,7 @@ class ShowContactFormController {
 			'contact_categories' => $ffFactory->getGetInTouchCategories(),
 			'cancellation_reasons' => $ffFactory->getCancellationReasons(),
 			'contactFormValidationPatterns' => $ffFactory->getValidationRules()->contactForm,
+			'contact_email' => $ffFactory->getContactEmail()->getFullAddress(),
 		];
 		return new Response( $template->render( $templateContext ) );
 	}
