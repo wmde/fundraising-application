@@ -10331,12 +10331,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/wmde/fundraising-frontend-content",
-                "reference": "5094b7af90ae31b3475abb03ea1b8a70875ae574"
+                "reference": "39c5c930480fcb0cf7742c60cd4fe8bd68092cc3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wmde/fundraising-frontend-content/zipball/5094b7af90ae31b3475abb03ea1b8a70875ae574",
-                "reference": "5094b7af90ae31b3475abb03ea1b8a70875ae574",
+                "url": "https://api.github.com/repos/wmde/fundraising-frontend-content/zipball/39c5c930480fcb0cf7742c60cd4fe8bd68092cc3",
+                "reference": "39c5c930480fcb0cf7742c60cd4fe8bd68092cc3",
                 "shasum": ""
             },
             "require": {
@@ -10389,7 +10389,7 @@
                 "CC0-1.0"
             ],
             "description": "i18n for FundraisingFrontend",
-            "time": "2026-11-03T16:28:24+00:00"
+            "time": "2026-12-07T05:39:15+00:00"
         },
         {
             "name": "wmde/fundraising-phpcs",
