@@ -115,4 +115,29 @@ class GetInTouchRouteTest extends WebRouteTestCase {
 
 		$this->assertSame( 'Something unexpected happened', $applicationVars->message );
 	}
+
+	public function testGivenContactFormDisabled_redirectsToForm(): void {
+		$this->modifyConfiguration( [ 'enable-contact-form' => false ] );
+		$client = $this->createClient();
+		$client->followRedirects( false );
+
+		$client->request(
+			'POST',
+			'/contact/get-in-touch',
+			[
+				'firstname' => 'Curious',
+				'lastname' => 'Guy',
+				'email' => 'curious.guy@gmail.com',
+				'donationNumber' => '123456',
+				'subject' => 'What is it you are doing?!',
+				'category' => 'Other',
+				'messageBody' => 'Just tell me'
+			]
+		);
+
+		// when the contact form is disabled, a simple message is shown instead;
+		// if someone POSTs to the endpoint anyway, we redirect to a GET to the same endpoint,
+		// whereupon they will see the message (via ShowContactFormController)
+		$this->assertResponseRedirects( '/contact/get-in-touch' );
+	}
 }
