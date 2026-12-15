@@ -14,7 +14,8 @@ class GetInTouchRequest {
 		private readonly string $subject,
 		private readonly string $category,
 		private readonly string $cancellationReason,
-		private readonly string $messageBody
+		private readonly string $messageBody,
+		private readonly string $honeyPotValue = ''
 	) {
 	}
 
@@ -48,6 +49,10 @@ class GetInTouchRequest {
 
 	public function getMessageBody(): string {
 		return $this->messageBody;
+	}
+
+	public function isHoneyPotFilled(): bool {
+		return ( strlen( $this->honeyPotValue ) > 0 );
 	}
 
 }
