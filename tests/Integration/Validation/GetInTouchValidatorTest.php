@@ -133,4 +133,34 @@ class GetInTouchValidatorTest extends TestCase {
 		$this->assertConstraintWasViolated( $validator->validate( $request ), 'messageBody' );
 	}
 
+	public function testHoneyPotFieldIsAlwaysValid(): void {
+		$mailValidator = new EmailValidator( new NullDomainNameValidator() );
+		$validator = new GetInTouchValidator( $mailValidator );
+		$request = new GetInTouchRequest(
+			'Stinky',
+			'Pete',
+			'kh@meyer.net',
+			'',
+			'Hello there!',
+			'Change of address',
+			'',
+			'I just wanted to say "Hi".',
+			honeyPotValue: ''
+		);
+		$this->assertTrue( $validator->validate( $request )->isSuccessful() );
+
+		$request = new GetInTouchRequest(
+			'Stinky',
+			'Pete',
+			'kh@meyer.net',
+			'',
+			'Hello there!',
+			'Change of address',
+			'',
+			'I just wanted to say "Hi".',
+			honeyPotValue: 'gibberish'
+		);
+		$this->assertTrue( $validator->validate( $request )->isSuccessful() );
+	}
+
 }
