@@ -2,6 +2,7 @@
 
 namespace WMDE\Fundraising\Frontend\App\Controllers\StaticContent;
 
+use Psr\Log\LogLevel;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -19,8 +20,19 @@ class ContactRequestController {
 			$request->request->get( 'subject', '' ),
 			$request->request->get( 'category', '' ),
 			$request->request->get( 'cancellationReason', '' ),
-			$request->request->get( 'messageBody', '' )
+			$request->request->get( 'messageBody', '' ),
+			$request->request->get( 'hPassword', '' )
 		);
+
+		if ( $contactFormRequest->isHoneyPotFilled() ) {
+
+			$ffFactory->getLogger()->log(
+				level: LogLevel::NOTICE,
+				message: "The honeypot field got filled and submitted."
+			);
+
+			return new Response( "ok" );
+		}
 
 		$contactFormResponse = $ffFactory->newGetInTouchUseCase()->processContactRequest( $contactFormRequest );
 		if ( $contactFormResponse->isSuccessful() ) {

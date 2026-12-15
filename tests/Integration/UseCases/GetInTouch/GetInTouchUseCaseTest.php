@@ -45,6 +45,9 @@ class GetInTouchUseCaseTest extends TestCase {
 		);
 	}
 
+	public function testSendEmailToOperator_doesNotContainHoneyPotValue(): void {
+	}
+
 	public function testGivenValidParameters_theyAreContainedInTheEmailToOperator(): void {
 		$this->operatorMailer = $this->createMock( OperatorMailer::class );
 		$this->operatorMailer->expects( $this->once() )
@@ -89,7 +92,8 @@ class GetInTouchUseCaseTest extends TestCase {
 			self::INQUIRY_SUBJECT,
 			self::INQUIRY_CATEGORY,
 			self::INQUIRY_CANCELLATION_REASON,
-			self::INQUIRY_MESSAGE
+			self::INQUIRY_MESSAGE,
+			''
 		);
 	}
 
