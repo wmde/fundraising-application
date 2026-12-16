@@ -119,3 +119,8 @@ services:
         class: WMDE\Fundraising\Frontend\App\Controllers\Membership\MembershipFeeChangeHTMLPresenter
         factory: [ '@WMDE\Fundraising\Frontend\Factories\FunFunFactory', 'newMembershipFeeChangeHTMLPresenter' ]
 
+    database_connection:
+        class: Doctrine\DBAL\Connection
+        factory: ['@WMDE\Fundraising\Frontend\Factories\FunFunFactory', 'getConnection']
+        public: true
+
