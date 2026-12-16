@@ -2,12 +2,6 @@
 
 To know more about how the setup works without PHPStorm, see the [setup instructions from the playground](https://github.com/gbirke/php-xdebug-phpstorm-playground/blob/master/docs/SETUP.md)
 
-## Create .env file
-
-Find out the IP address of your computer and put in in the file `.env`, at the same level of `docker-compose.yml`, with the following contents:
-
-    LOCAL_IP=<YOUR_IP_ADDRESS>
-
 ## Install the required PHPStorm Plugins
 In the "Plugins" section of the PHPStorm preferences make sure that you have installed the following Plugins:
 * Docker Integration
@@ -19,18 +13,14 @@ In the PHPStorm preferences, go to "Languages & Frameworks -> PHP". Click on the
 
 ![CLI Interpreter settings](images/php_interpreter.png)
 
-A dialog with the configured interpreters will pop up. Click on the plus sign in the upper left to add a new remote interpreter. Choose "Docker Compose". Click on the three dots for "Configuration file(s)" and add the `docker-compose.debug.yml` file. After that, you can choose the container name with XDebug in it. For the example project it's `app_debug`.
+A dialog with the configured interpreters will pop up. Click on the plus sign in the upper left to add a new remote interpreter. Choose "Docker Compose". Click on the three dots for "Configuration file(s)" and add the `docker-compose.yml` file. After that, you can choose the container name with XDebug in it. For the example project it's `app`.
 
 ![Configure Remote PHP Interpreter](images/remote_interpreter_config.png)
 
-After you clicked "OK", the interpreter will show up in the list of interpreters. To get around the bugs of [PHPStorm overriding the XDEBUG_CONFIG setting](https://youtrack.jetbrains.com/issue/WI-38329) and [PHPStorm not setting environment variables](https://youtrack.jetbrains.com/issue/WI-41043), you need to add a custom configuration setting in the "Configuration options". Click on the three dots and enter `xdebug.remote_host` as name and your IP address as value.
-
-![PHP Interpreters](images/remote_interpreter.png)
-
-To switch between environments you can add another interpreter that uses `docker-compose.yml` without `docker-compose.debug.yml`.
+After you clicked "OK", the interpreter will show up in the list of interpreters.
 
 ## Add the server name
-You need to add the server name you configured in `PHP_IDE_CONFIG` the NGinX configuration. In the PHPStorm preferences, go to "Languages & Frameworks -> PHP -> Server". Click the plus sign in the upper left corner to create a new server.
+You need to add the server name matching the `PHP_IDE_CONFIG` in `docker-compose.yml`. In the PHPStorm preferences, go to "Languages & Frameworks -> PHP -> Server". Click the plus sign in the upper left corner to create a new server.
 
 ![PHP Server configuration](images/php_server.png)
 
