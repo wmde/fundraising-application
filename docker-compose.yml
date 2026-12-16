@@ -27,9 +27,15 @@ services:
     working_dir: /usr/share/nginx/www/spenden.wikimedia.de/current
     environment:
       - APP_ENV
+      - XDEBUG_CONFIG=client_host=host.docker.internal
+      - XDEBUG_MODE=debug
+      - XDEBUG_SESSION=PHPSTORM
+      - PHP_IDE_CONFIG=serverName=spenden.wikimedia.de
     links:
       - database
       - mailhog
+    extra_hosts:
+      - host.docker.internal:host-gateway
 
   database:
     image: mariadb:10.6
