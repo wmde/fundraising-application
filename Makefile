@@ -104,7 +104,7 @@ download-assets:
 # Maintenance
 
 clear:
-	docker compose run --rm --no-deps app sh -c "if [ -d /tmp/symfony/cache ]; then rm -rf /tmp/symfony/cache/*; chown -R www-data:www-data /tmp/symfony; fi"
+	docker compose exec app sh -c "if [ -d /tmp/symfony/cache ]; then rm -rf /tmp/symfony/cache/*; chown -R www-data:www-data /tmp/symfony; fi"
 
 # an alias to avoid frequent typo
 clean: clear
