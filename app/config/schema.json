@@ -814,6 +814,11 @@
       "type": "boolean",
       "description": "If the membership fee change should be running",
       "default": false
+    },
+    "enable-contact-form": {
+      "type": "boolean",
+      "description": "If the contact form should be enabled; can be disabled during a spam attack, in which case a short page with the contact email is shown instead",
+      "default": true
     }
   },
   "additionalProperties": false,
