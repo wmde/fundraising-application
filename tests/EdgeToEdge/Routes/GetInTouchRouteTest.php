@@ -86,6 +86,30 @@ class GetInTouchRouteTest extends WebRouteTestCase {
 		$this->assertArrayNotHasKey( 'errors', (array)$applicationVars );
 	}
 
+	public function testGivenRequestWithFilledHoneyPotValue_noEmailIsSentButResponseIsSuccessful(): void {
+		$this->modifyConfiguration( [ 'skin' => 'laika' ] );
+		$client = $this->createClient();
+
+		$messenger = $this->createMock( Messenger::class );
+		$messenger->expects( $this->never() )
+			->method( 'sendMessageToUser' );
+
+		$client->request(
+			'POST',
+			'/contact/get-in-touch',
+			[
+				'firstname' => 'I am a spammy',
+				'lastname' => 'Spam Bot',
+				'email' => 'no.email.format',
+				'subject' => 'gibberish',
+				'messageBody' => 'more gibberish 1234',
+				'hPassword' => 'filled out invisible field with more gibberish'
+			]
+		);
+
+		$this->assertEquals( 200, $client->getResponse()->getStatusCode() );
+	}
+
 	public function testOnException_errorPageIsRendered(): void {
 		$this->modifyConfiguration( [ 'skin' => 'laika' ] );
 		$client = $this->createClient();

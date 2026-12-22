@@ -80,6 +80,24 @@ class GetInTouchUseCaseTest extends TestCase {
 		);
 	}
 
+	public function testGivenBotRequest_shouldNotBeProcessed(): void {
+		$this->operatorMailer = $this->createStub( OperatorMailer::class );
+		$useCase = $this->newGetInTouchUseCase();
+		$botRequest = new GetInTouchRequest(
+			self::INQUIRER_FIRST_NAME,
+			self::INQUIRER_LAST_NAME,
+			self::INQUIRER_EMAIL_ADDRESS,
+			self::INQUIRER_DONATION_NUMBER,
+			self::INQUIRY_SUBJECT,
+			self::INQUIRY_CATEGORY,
+			self::INQUIRY_CANCELLATION_REASON,
+			self::INQUIRY_MESSAGE,
+			'I am a stupid little bot :-)'
+		);
+		$this->expectException( \DomainException::class );
+		$useCase->processContactRequest( $botRequest );
+	}
+
 	private function newRequest(): GetInTouchRequest {
 		return new GetInTouchRequest(
 			self::INQUIRER_FIRST_NAME,
@@ -89,7 +107,8 @@ class GetInTouchUseCaseTest extends TestCase {
 			self::INQUIRY_SUBJECT,
 			self::INQUIRY_CATEGORY,
 			self::INQUIRY_CANCELLATION_REASON,
-			self::INQUIRY_MESSAGE
+			self::INQUIRY_MESSAGE,
+			''
 		);
 	}
 

@@ -19,6 +19,10 @@ class GetInTouchUseCase {
 	}
 
 	public function processContactRequest( GetInTouchRequest $request ): ValidationResponse {
+		if ( $request->isHoneyPotFilled() ) {
+			throw new \DomainException( "GetInTouchRequests with filled out honeypot field (filled by bots) should not be processed." );
+		}
+
 		$validationResult = $this->validator->validate( $request );
 
 		if ( $validationResult->hasViolations() ) {
