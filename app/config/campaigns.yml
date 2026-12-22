@@ -40,7 +40,7 @@ campaigns:
       description: Test different iterations of the membership form
       reference: "https://phabricator.wikimedia.org/T411619"
       start: "2025-12-15"
-      end: "2026-02-28"
+      end: "2027-12-31"
       buckets:
         - "legacy"
         - "test_01_more_info"
