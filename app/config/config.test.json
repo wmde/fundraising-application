@@ -105,5 +105,6 @@
 			"campaigns.test.yml"
 		]
 	},
-	"membership-fee-change-active": true
+	"membership-fee-change-active": true,
+	"enable-contact-form": true
 }
